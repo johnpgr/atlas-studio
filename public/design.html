@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ferramentas do mapa · Especificação de interação</title>
+    <link rel="icon" href="mark.svg" />
+    <style>
+      :root {
+        --ink: #253126;
+        --muted: #54614f;
+        --line: #cdd3c5;
+        --paper: #fcfcf6;
+        --leaf: #e7edc1;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          16px/1.55 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: #416538;
+        text-underline-offset: 3px;
+      }
+      header {
+        background: #222820;
+        color: #fff;
+        padding: 12px max(5vw, 18px);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header img {
+        width: 31px;
+      }
+      header b {
+        font-size: 19px;
+        letter-spacing: -0.7px;
+      }
+      header a {
+        margin-left: auto;
+        color: #fff;
+        text-decoration: none;
+        padding: 6px 13px;
+        border: 1px solid #68715f;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+      main {
+        max-width: 1060px;
+        margin: auto;
+        padding: 0 32px 60px;
+      }
+      .hero {
+        padding: 55px 0 35px;
+        border-bottom: 1px solid var(--ink);
+      }
+      .eyebrow,
+      dt,
+      .tag,
+      thead,
+      .kind {
+        font:
+          600 12px/1.45 Consolas,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+      }
+      h1,
+      h2 {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-weight: 400;
+        letter-spacing: -1.8px;
+        line-height: 1.12;
+      }
+      h1 {
+        font-size: clamp(44px, 6vw, 78px);
+        margin: 12px 0 18px;
+      }
+      h2 {
+        font-size: 34px;
+        margin: 0 0 17px;
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.35;
+        margin: 22px 0 6px;
+      }
+      .hero p {
+        font-size: 21px;
+        max-width: 720px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .bodygrid {
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr);
+        gap: 48px;
+        margin-top: 38px;
+      }
+      .toc {
+        position: sticky;
+        top: 22px;
+        align-self: start;
+        display: grid;
+        gap: 10px;
+      }
+      .toc a {
+        color: #43513f;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      section {
+        padding: 0 0 30px;
+        margin: 0 0 28px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin: 25px;
+      }
+      p {
+        margin: 10px 0 14px;
+      }
+      figure {
+        margin: 22px 0;
+        background: #e7ede0;
+        border-radius: 9px;
+        padding: 21px;
+      }
+      .mock {
+        background: #fffefa;
+        border: 1px solid #c7cebd;
+        border-radius: 7px;
+        padding: 17px 20px;
+        max-width: 490px;
+        margin: auto;
+      }
+      .mockhead,
+      .sample {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+      .mockhead {
+        font-size: 14px;
+        color: #566251;
+      }
+      .query {
+        background: #f1f4ea;
+        padding: 9px 12px;
+        margin: 12px 0 5px;
+        border: 1px solid #d2d9c9;
+        border-radius: 5px;
+        font:
+          14px Consolas,
+          monospace;
+      }
+      .sample {
+        padding: 10px 0;
+        border-bottom: 1px solid #e1e5da;
+        font-size: 15px;
+      }
+      .sample:last-child {
+        border: 0;
+      }
+      .sample strong {
+        font:
+          600 14px Consolas,
+          monospace;
+      }
+      .sample i {
+        display: inline-block;
+        width: 66px;
+        height: 5px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, #657e49 65%, #dce2d5 65%);
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      figcaption {
+        font-size: 13px;
+        color: #52624b;
+        margin: 12px auto 0;
+        max-width: 490px;
+      }
+      .evidence {
+        display: grid;
+        grid-template-columns: 65px 1fr;
+        gap: 14px;
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+      }
+      .evidence a {
+        font:
+          600 14px Consolas,
+          monospace;
+      }
+      .evidence p {
+        margin: 0;
+      }
+      .tag {
+        background: var(--leaf);
+        border-radius: 5px;
+        padding: 3px 6px;
+        font-size: 10px;
+        margin-right: 6px;
+        white-space: nowrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 11px 10px 11px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th:first-child {
+        width: 24%;
+      }
+      .kind {
+        font-size: 12px;
+      }
+      dl {
+        margin: 0;
+      }
+      dt {
+        margin-top: 20px;
+      }
+      dd {
+        margin: 4px 0;
+      }
+      code,
+      pre,
+      kbd {
+        font-family: Consolas, monospace;
+      }
+      code,
+      kbd {
+        background: #e9eee2;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      pre {
+        padding: 17px 20px;
+        overflow-x: auto;
+        background: #263127;
+        color: #e5efda;
+        border-radius: 7px;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      li + li {
+        margin-top: 7px;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      a:focus-visible {
+        outline: 2px solid #658341;
+        outline-offset: 3px;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding: 0 18px 36px;
+        }
+        .hero {
+          padding: 30px 0;
+        }
+        .bodygrid {
+          display: block;
+          margin-top: 17px;
+        }
+        .toc {
+          position: static;
+          display: flex;
+          gap: 6px 15px;
+          flex-wrap: wrap;
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 15px;
+          margin-bottom: 25px;
+        }
+        .toc .eyebrow {
+          display: none;
+        }
+        .hero p {
+          font-size: 18px;
+        }
+        figure {
+          padding: 12px;
+        }
+        h2 {
+          font-size: 29px;
+        }
+      }
+      @media print {
+        header,
+        .toc {
+          display: none;
+        }
+        .bodygrid {
+          display: block;
+        }
+        .hero {
+          padding-top: 0;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        .mock,
+        table,
+        pre,
+        figure,
+        .evidence {
+          break-inside: avoid;
+        }
+        section {
+          padding-bottom: 12px;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="mark.svg" alt="" /><b>Atlas Studio</b
+      ><a id="editor" href="./">Abrir editor de mapas</a>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="eyebrow">Documento de design do componente</div>
+        <h1>Ferramentas do mapa</h1>
+        <p>
+          Uma busca para consultar dados, ajustar valores e executar ações na
+          camada selecionada.
+        </p>
+      </div>
+      <div class="bodygrid">
+        <nav class="toc" aria-label="Seções do documento">
+          <span class="eyebrow">Sumário</span><a href="#anatomy">Estrutura</a
+          ><a href="#evidence">Referências do vídeo</a
+          ><a href="#interaction">Interação</a
+          ><a href="#contract">Contrato do componente</a
+          ><a href="#access">Acessibilidade</a
+          ><a href="#test">Critérios de aceitação</a>
+        </nav>
+        <article>
+          <section id="anatomy">
+            <h2>Estrutura</h2>
+            <p>
+              Uma cartógrafa está revisando a rede de transporte. Na camada
+              Estações, ela pode conferir quantas estações aparecem na tela,
+              reduzir a opacidade dos marcadores para examinar os trilhos e
+              enquadrar a rede inteira. O mapa continua visível enquanto ela
+              trabalha.
+            </p>
+            <figure>
+              <div class="mock">
+                <div class="mockhead">
+                  <b>Ferramentas do mapa</b><span>Camada · Estações</span>
+                </div>
+                <div class="query">Buscar &nbsp; estações</div>
+                <div class="sample">
+                  <span>Estações visíveis</span><strong>18</strong>
+                </div>
+                <div class="sample">
+                  <span>Opacidade da camada</span><strong><i></i>65%</strong>
+                </div>
+                <div class="sample">
+                  <span>Enquadrar camada</span><strong>Executar</strong>
+                </div>
+              </div>
+              <figcaption>
+                Três tipos de resultado para a mesma busca. Como o nome da
+                camada também entra na pesquisa, “estações” encontra até o
+                ajuste de opacidade.
+              </figcaption>
+            </figure>
+            <table>
+              <thead>
+                <tr>
+                  <th>Elemento</th>
+                  <th>Função</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Busca e camada</td>
+                  <td>
+                    A busca filtra os itens da camada selecionada. Trocar de
+                    camada mantém o texto da busca e descarta a prévia em
+                    andamento.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Filtros por tipo</td>
+                  <td>
+                    Tudo, Dados, Ajustes e Ações filtram a mesma lista. Cada
+                    seção indica como usar seus resultados.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Valor ou controle</td>
+                  <td>
+                    Uma contagem aparece como texto. Cada ajuste mostra seu
+                    valor atual. O botão Executar aciona um comando.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Retorno visual</td>
+                  <td>
+                    O mapa mostra a prévia durante a edição. Uma mensagem
+                    confirma que a alteração foi salva ou a camada foi
+                    enquadrada. O rodapé do menu informa quantos resultados a
+                    busca encontrou.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section id="evidence">
+            <h2>Referências do vídeo</h2>
+            <p>
+              A demonstração do Dev Lister no jogo de Ryan Fleury, no Wookash
+              Podcast, serviu de referência para a interação. O mapa da Baía de
+              Alder, a disposição dos controles e o modo de salvar são escolhas
+              deste protótipo.
+            </p>
+            <div class="evidence">
+              <a href="https://www.youtube.com/watch?v=IXaWHjp32v0&amp;t=316s"
+                >05:16</a
+              >
+              <p>
+                <span class="tag">Relato</span>Fleury explica que as ferramentas
+                disponíveis mudam conforme a seleção. No editor de mapas, cada
+                item se vincula à camada ativa antes de aparecer.
+              </p>
+            </div>
+            <div class="evidence">
+              <a href="https://www.youtube.com/watch?v=IXaWHjp32v0&amp;t=397s"
+                >06:37</a
+              >
+              <p>
+                <span class="tag">Demonstração</span>As contagens por região
+                aparecem junto dos comandos e dos valores ajustáveis. A mesma
+                busca encontra os três tipos de item.
+              </p>
+            </div>
+            <div class="evidence">
+              <a href="https://www.youtube.com/watch?v=IXaWHjp32v0&amp;t=431s"
+                >07:11</a
+              >
+              <p>
+                <span class="tag">Demonstração</span>Ao buscar e ajustar a
+                intensidade da neblina, Fleury vê a cena mudar. No protótipo, o
+                mapa mostra imediatamente o efeito da opacidade.
+              </p>
+            </div>
+          </section>
+          <section id="interaction">
+            <h2>Interação</h2>
+            <dl>
+              <dt>Abrir e buscar</dt>
+              <dd>
+                O mapa ocupa toda a largura disponível. Clique em
+                <b>Buscar ferramentas</b> ou pressione <kbd>Ctrl</kbd>/<kbd
+                  >⌘</kbd
+                >
+                + <kbd>K</kbd>. O menu flutuante abre com o foco na busca. A
+                pesquisa considera rótulos, nomes de camadas e termos
+                equivalentes, com ou sem acentos. Dentro de cada grupo, prioriza
+                o rótulo exato, depois o início das palavras e, por fim, as
+                letras na ordem digitada. Em caso de empate, mantém a ordem de
+                cadastro.
+              </dd>
+              <dt>Consultar e inspecionar</dt>
+              <dd>
+                As contagens acompanham o deslocamento do mapa, o zoom e a
+                visibilidade das camadas. Estações e parques entram na contagem
+                quando seu centro aparece na tela. Uma linha entra quando ao
+                menos uma de suas estações está visível. Clique em uma estação
+                para ver seu nome e as linhas que passam por ela.
+              </dd>
+              <dt>Conferir a prévia e salvar</dt>
+              <dd>
+                Arraste o controle de opacidade ou digite uma porcentagem
+                inteira. Clique em Aplicar para salvar no navegador. Cancelar ou
+                Esc restaura o valor salvo. Mudar a camada, a busca ou o filtro
+                também descarta a prévia. Alterar a visibilidade ou a exibição
+                dos nomes das estações salva o ajuste imediatamente.
+              </dd>
+              <dt>Executar um comando</dt>
+              <dd>
+                Enquadrar camada calcula o enquadramento a partir da geometria
+                da camada ativa. O botão da barra do mapa e o botão Executar do
+                menu acionam a mesma operação. Ao executar pelo menu, ele se
+                fecha para mostrar a camada enquadrada.
+              </dd>
+              <dt>Corrigir ou sair</dt>
+              <dd>
+                Se a busca não encontrar resultados, use Limpar filtros. Se
+                ocorrer um erro ao salvar, a prévia de opacidade fica disponível
+                para outra tentativa. Esc cancela primeiro a edição e, se
+                pressionado de novo, fecha o menu. Clicar fora ou no botão de
+                fechar também descarta a prévia. O foco volta a Buscar
+                ferramentas.
+              </dd>
+            </dl>
+          </section>
+          <section id="contract">
+            <h2>Contrato do componente</h2>
+            <p>
+              <code>entriesFor(context)</code> associa o identificador estável
+              de cada item e camada ao valor atual e às operações disponíveis.
+              <code>searchRows</code> filtra os descritores. O campo
+              <code>control</code> determina qual controle a interface exibe.
+              Para incluir uma nova contagem, basta adicionar seu descritor ao
+              registro.
+            </p>
+            <pre>
+Camada + área visível + ajustes salvos
+                 ↓
+         entriesFor(context)
+                 ↓
+      busca + tipo → resultados
+                 ↓
+    read | range | switch | button</pre
+            >
+            <table>
+              <thead>
+                <tr>
+                  <th>Responsável</th>
+                  <th>Estado e efeitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Área de trabalho</td>
+                  <td>
+                    Gerencia a camada, o enquadramento, a estação selecionada e
+                    os ajustes salvos. Os comandos de câmera e as edições
+                    atualizam a mesma visualização do mapa.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Menu de ferramentas</td>
+                  <td>
+                    Gerencia a busca, o filtro por tipo, a abertura do menu e a
+                    opacidade em edição. Durante a prévia, o mapa usa o valor em
+                    edição.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Armazenamento</td>
+                  <td>
+                    Uma chave com versão no armazenamento local guarda a
+                    opacidade, a visibilidade e a exibição dos nomes das
+                    estações. Ao carregar, o aplicativo verifica os tipos e
+                    limita as porcentagens ao intervalo permitido.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              A interface usa React 19. O Vite aplica a transformação nativa do
+              React Compiler com Oxc. Os componentes Button, Input e Switch vêm
+              do shadcn/ui. A geometria vetorial do mapa acompanha o aplicativo
+              e dispensa um serviço de mapas externo.
+            </p>
+          </section>
+          <section id="access">
+            <h2>Acessibilidade e disposição</h2>
+            <p>
+              O menu flutua sobre o mapa em uma caixa de diálogo modal. A
+              abertura preserva o enquadramento e as dimensões do mapa. Em telas
+              pequenas, a lista de resultados permite rolagem. O foco do teclado
+              permanece no menu até que ele seja fechado.
+            </p>
+            <ul>
+              <li>
+                Use uma lista semântica com campos e botões nativos. Cada
+                interruptor tem nome e estado acessíveis. As contagens seguem a
+                ordem de leitura.
+              </li>
+              <li>
+                Tab percorre os controles. As setas ajustam o controle
+                deslizante em foco. O campo numérico permite informar um valor
+                exato. No mapa, Enter ou Espaço abre os detalhes da estação em
+                foco.
+              </li>
+              <li>
+                Identifique o foco com um contorno visível e mantenha os rótulos
+                na tela. Preserve os atalhos de edição de texto na busca. Uma
+                região de status anuncia quando um valor é salvo ou uma camada é
+                enquadrada.
+              </li>
+            </ul>
+            <p>
+              <a href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
+                >Orientações da WAI sobre controles dentro de listas de
+                seleção</a
+              >
+              ·
+              <a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+                >Uso do controle deslizante pelo teclado</a
+              >
+            </p>
+          </section>
+          <section id="test">
+            <h2>Critérios de aceitação</h2>
+            <ol>
+              <li>
+                Na camada Estações, busque <b>estacoes</b> e alterne entre
+                Dados, Ajustes e Ações. Ao limpar a busca e selecionar Tudo, os
+                cinco itens voltam a aparecer.
+              </li>
+              <li>
+                Teste uma opacidade de 35%. Cancelar restaura o valor anterior.
+                Aplique 35% e recarregue a página. O valor salvo volta a
+                aparecer.
+              </li>
+              <li>
+                Durante uma prévia, troque de Estações para Parques. A camada
+                anterior recupera sua opacidade e o texto da busca passa a
+                filtrar a nova camada.
+              </li>
+              <li>
+                Desative a visibilidade. A camada desaparece e sua contagem cai
+                para zero. Ative a visibilidade novamente.
+              </li>
+              <li>
+                Aumente o zoom e execute Enquadrar camada. A camada deve caber
+                na área visível. O botão equivalente na barra do mapa deve
+                produzir o mesmo enquadramento.
+              </li>
+              <li>
+                Abra o menu pelo atalho e verifique o tamanho do mapa. Faça uma
+                busca sem resultados, limpe os filtros e feche com Esc. O foco
+                deve voltar a Buscar ferramentas.
+              </li>
+            </ol>
+            <h3>Uso em produção</h3>
+            <p>
+              Em um editor compartilhado, o servidor precisa verificar as
+              permissões de cada camada e detectar conflitos de edição. Ao
+              aplicar uma mudança, envie o identificador da camada e a versão de
+              origem. Em caso de conflito, preserve o valor em edição e ofereça
+              a opção de reaplicá-lo sobre o valor atual. Este protótipo mantém
+              um projeto local.
+            </p>
+          </section>
+          <footer>
+            Atlas Studio ·
+            <a href="./especificacao-da-paleta-pt-BR.pdf">Especificação original em português (PDF)</a>
+          </footer>
+        </article>
+      </div>
+    </main>
+    <script>
+      if (location.protocol === "file:")
+        document.getElementById("editor").href = "https://johnpgr.github.io/atlas-studio/";
+    </script>
+  </body>
+</html>
